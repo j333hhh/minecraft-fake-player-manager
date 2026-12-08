@@ -40,12 +40,25 @@ jobs:
           body: |
             ## Minecraft 假人管理器 (mfpm) ${{ github.ref_name }}
 
-            本 Release 提供 **Windows x64 安装包**：`mfpm-setup.exe`（Electron 桌面版，开箱即用）。
+            本 Release 提供两个平台的安装包：
 
-            **安装说明**
+            | 文件 | 平台 | 说明 |
+            |------|------|------|
+            | `mfpm-setup.exe` | Windows x64 | Electron 桌面版安装包（中英双语，开箱即用） |
+            | `mfpm-3.0.0-amd64.deb` | Linux x64 (Debian/Ubuntu) | Debian 安装包，`sudo apt install ./mfpm-3.0.0-amd64.deb` |
+
+            **Windows 安装说明**
             1. 下载 `mfpm-setup.exe` 并双击安装（中英双语，可选安装目录）。
             2. 启动后关闭窗口会缩到系统托盘，右键托盘图标可真正退出。
             3. 若提示缺少 `VCRUNTIME140.dll / MSVCP140.dll`，请先安装 VC++ 2015–2022 运行库。
+
+            **Linux 安装说明**
+            ```bash
+            sudo apt install ./mfpm-3.0.0-amd64.deb
+            # 启动：Application 菜单搜 mfpm，或命令行 mfpm
+            ```
+            依赖 GTK3 / libnss3 等桌面库，安装器会自动拉取。首次运行若提示沙箱问题，
+            可用 `mfpm --no-sandbox` 启动。
 
             **主要特性**：多假人管理、第一人称 3D 视图（含画质档位/按键绑定/触控层）、
             插件系统（7 个内置插件含 AI 伙伴）、行为录制回放、模组服 FML 握手与抓包分析、
@@ -56,5 +69,7 @@ jobs:
           prerelease: false
           files: |
             assets/mfpm-setup.exe
+            assets/mfpm-3.0.0-amd64.deb
             mfpm-setup.exe
+            mfpm-3.0.0-amd64.deb
           fail_on_unmatched_files: false
