@@ -1,0 +1,48 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建 / 打包产物
+dist/
+out/
+*.asar
+*.exe
+*.msi
+*.app
+*.dmg
+*.7z
+!textures/texture_filtered.7z
+!builtin-packs/*.zip
+
+# Gradle / 编译缓存（若把 mod_build 也纳入本仓库）
+.gradle/
+build/
+.gradletasknamecache
+.local-maven/
+.local-neoforge/
+.local-tools/
+
+# 运行时用户数据 / 缓存
+.mfpm/
+auth-cache/
+resourcepacks/
+mods/
+plugins-data/
+*.log
+mfpm.port
+bot-configs.json
+bot-history.json
+plugins.json
+modnet-profile.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 环境变量
+.env
+.env.*
+!.env.example

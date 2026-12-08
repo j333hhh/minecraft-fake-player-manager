@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>假人 3D 视图 · mfpm</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="view3d.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<input id="textinput" type="text" autocomplete="off" spellcheck="false" maxlength="256">
+<div id="invpanel"></div>
+
+<!-- 移动端触控层：仅触屏设备显示，桌面端完全隐藏 -->
+<div id="touch-layer" aria-hidden="true">
+  <div id="touch-stick"><div id="stick-base"></div><div id="stick-knob"></div></div>
+  <div id="touch-look" title="滑动转视角"></div>
+  <div id="touch-btns">
+    <button class="tb" data-act="jump">跳</button>
+    <button class="tb" data-act="sneak">潜</button>
+    <button class="tb" data-act="dig">挖</button>
+    <button class="tb" data-act="use">用</button>
+    <button class="tb" data-act="drop">丢</button>
+    <button class="tb" data-act="inventory">包</button>
+  </div>
+  <div id="touch-hotbar"></div>
+  <div id="touch-top">
+    <button class="tb small" data-act="quality">画质</button>
+    <button class="tb small" data-act="chat">聊天</button>
+    <button class="tb small" data-act="perspective">视角</button>
+  </div>
+</div>
+
+<div id="boot">正在载入假人的世界…</div>
+<div id="err"></div>
+
+<script src="/socket.io.min.js"></script>
+<!-- OpusMC 渲染层（WebGL2 / 方块表 / 网格化 / 实体模型），MIT。
+     只加载渲染必需模块，不加载单机游戏逻辑。 -->
+<script src="js/assets.js"></script>
+<script src="js/util.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/world.js"></script>
+<script src="js/mesher.js"></script>
+<script src="js/render.js"></script>
+<!-- mfpm 适配层 -->
+<script src="blockmap.js"></script>
+<script src="view3d.js"></script>
+</body>
+</html>

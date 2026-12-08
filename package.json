@@ -1,0 +1,71 @@
+{
+  "name": "minecraft-fake-player-manager",
+  "version": "3.0.0",
+  "description": "Minecraft 假人管理器 (mfpm) - 桌面 GUI 版（Electron 窗口 + 保留 HTTP 接口），基于 Mineflayer",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "electron": "electron . --no-sandbox",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "express": "^4.22.2",
+    "minecraft-data": "^3.115.0",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  },
+  "build": {
+    "appId": "com.mfpm.desktop",
+    "productName": "mfpm",
+    "icon": "build/icon.ico",
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "build/vc_redist_说明.txt",
+        "to": "vc_redist_说明.txt"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "artifactName": "mfpm-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "mfpm-setup-${version}.${ext}"
+    },
+    "files": [
+      "**/*",
+      "!mods/**",
+      "!tests/**",
+      "!scripts/**",
+      "!android/**",
+      "!dist/**",
+      "!**/*.md",
+      "!**/*.map",
+      "!probe_cd.js",
+      "!verify_cd_icons.js"
+    ]
+  }
+}

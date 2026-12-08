@@ -1,0 +1,91 @@
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101820; }
+#gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+#hud { position: absolute; left: 0; top: 0; pointer-events: none; }
+#textinput {
+  position: absolute; display: none; left: 12%; bottom: 88px; width: 76%;
+  background: rgba(0,0,0,0.68); border: 1px solid rgba(255,255,255,0.45); outline: none;
+  color: #fff; font: 14px "Microsoft YaHei","PingFang SC",sans-serif; padding: 7px 10px;
+  text-shadow: 1px 1px 0 #000; z-index: 6; border-radius: 2px;
+}
+#boot {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 15px "Microsoft YaHei","PingFang SC",sans-serif;
+  background: rgba(12,20,28,0.86); text-align: center; padding: 20px; z-index: 8;
+  line-height: 1.8;
+}
+#err {
+  position: absolute; left: 8%; top: 25%; width: 84%; color: #fff; z-index: 9;
+  font: 15px/1.8 "Microsoft YaHei",sans-serif; white-space: pre-wrap; display: none;
+  text-align: center; background: rgba(150,30,30,0.9); padding: 22px; border-radius: 6px;
+}
+#invpanel {
+  position: absolute; display: none; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: min(560px, 94vw); background: rgba(24,28,34,0.96); border: 2px solid #6b6b6b;
+  border-radius: 6px; padding: 12px; z-index: 7; color: #eee;
+  font: 12px "Microsoft YaHei","PingFang SC",sans-serif;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+.iv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.iv-head b { font-size: 14px; }
+.iv-head span { flex: 1; opacity: .65; font-size: 11px; }
+.iv-head button {
+  background: #444; color: #fff; border: 1px solid #777; border-radius: 3px;
+  cursor: pointer; padding: 2px 9px; font-size: 13px;
+}
+.iv-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; }
+.iv-slot {
+  position: relative; height: 38px; background: rgba(0,0,0,0.42);
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 2px;
+  cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.iv-slot:hover { background: rgba(255,255,255,0.16); }
+.iv-hot { border-color: rgba(255,255,255,0.38); }
+.iv-sel { border: 2px solid #fff; background: rgba(255,255,255,0.22); }
+.iv-name { font-size: 9px; line-height: 1.15; text-align: center; word-break: break-all; }
+.iv-cnt { position: absolute; right: 2px; bottom: 1px; font-size: 10px; color: #fff; text-shadow: 1px 1px 0 #000; }
+.iv-foot { margin-top: 10px; opacity: .6; font-size: 11px; word-break: break-all; }
+
+/* ===== 移动端触控层（仅 .on 时显示；桌面端始终隐藏） ===== */
+#touch-layer { display: none; position: absolute; inset: 0; z-index: 5; pointer-events: none; touch-action: none; }
+#touch-layer.on { display: block; }
+#touch-stick {
+  position: absolute; left: 18px; bottom: 26px; width: 132px; height: 132px;
+  pointer-events: auto; touch-action: none;
+}
+#stick-base {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.35);
+}
+#stick-knob {
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border-radius: 50%; background: rgba(255,255,255,0.35); border: 2px solid rgba(255,255,255,0.7);
+  will-change: transform;
+}
+/* 右半屏转视角区：覆盖右侧大半屏，但不盖住按钮 */
+#touch-look { position: absolute; right: 0; top: 30px; width: 58%; bottom: 190px; pointer-events: auto; touch-action: none; }
+#touch-btns {
+  position: absolute; right: 14px; bottom: 92px; width: 176px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; pointer-events: auto;
+}
+#touch-top {
+  position: absolute; right: 14px; top: 34px; display: flex; gap: 8px; pointer-events: auto;
+}
+#touch-hotbar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; pointer-events: auto;
+}
+.tb {
+  height: 46px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(20,30,40,0.55); color: #fff; font: 13px "Microsoft YaHei","PingFang SC",sans-serif;
+  text-shadow: 1px 1px 0 #000; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.tb.small { height: 32px; min-width: 48px; padding: 0 8px; font-size: 12px; }
+.tb.down { background: rgba(120,200,120,0.7); }
+#touch-hotbar .tb { height: 34px; min-width: 0; width: 9.2vw; max-width: 44px; font-size: 11px; }
+@media (max-height: 480px) {
+  #touch-stick { width: 104px; height: 104px; bottom: 16px; }
+  #stick-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  #touch-btns { bottom: 66px; }
+  .tb { height: 38px; }
+  #touch-hotbar { bottom: 6px; }
+}
