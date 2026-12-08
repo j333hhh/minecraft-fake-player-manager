@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: 创建 Release 并上传编译产物
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出主代码
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 检出 assets 分支的编译产物
+        uses: actions/checkout@v4
+        with:
+          ref: assets
+          path: assets
+        continue-on-error: true
+
+      - name: 列出可用产物
+        run: |
+          echo "=== assets 目录 ==="
+          ls -lah assets/ 2>/dev/null || echo "无 assets 目录"
+          echo "=== 根目录 mcb.7z ==="
+          ls -lah mcb.7z 2>/dev/null || echo "根目录无 mcb.7z"
+
+      - name: 创建 Release 并上传 Windows 安装包
+        uses: softprops/action-gh-release@v2
+        with:
+          name: mfpm ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          body: |
+            ## Minecraft 假人管理器 (mfpm) ${{ github.ref_name }}
+
+            本 Release 提供 **Windows x64 安装包**：`mfpm-setup.exe`（Electron 桌面版，开箱即用）。
+
+            **安装说明**
+            1. 下载 `mfpm-setup.exe` 并双击安装（中英双语，可选安装目录）。
+            2. 启动后关闭窗口会缩到系统托盘，右键托盘图标可真正退出。
+            3. 若提示缺少 `VCRUNTIME140.dll / MSVCP140.dll`，请先安装 VC++ 2015–2022 运行库。
+
+            **主要特性**：多假人管理、第一人称 3D 视图（含画质档位/按键绑定/触控层）、
+            插件系统（7 个内置插件含 AI 伙伴）、行为录制回放、模组服 FML 握手与抓包分析、
+            系统文件选择器。
+
+            完整源码、`mod.7z`、`源码.7z` 与说明文档请见仓库 [README](https://github.com/${{ github.repository }}#readme)。
+          draft: false
+          prerelease: false
+          files: |
+            assets/mfpm-setup.exe
+            mfpm-setup.exe
+          fail_on_unmatched_files: false
