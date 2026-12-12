@@ -45,7 +45,7 @@
 1. 双击 `mfpm-setup.exe`，选择语言（中文 / English）与安装目录（默认 `%LOCALAPPDATA%\Programs\minecraft-fake-player-manager`）。
 2. 安装完成后可勾选「立即启动 mfpm」。
 3. 首次启动先在「假人 / 服务器」填写 MC 服务器地址、版本与账号，再连接。
-4. 「插件」页共 **7 个内置插件**（新增的「AI 伙伴」会在升级后自动启用一次）；`plugins\` 放第三方插件（股票交易助手等不随包提供），`resourcepacks\` 放资源包。
+4. 「插件」页共 **8 个内置插件**（新增的「AI 伙伴」会在升级后自动启用一次）；`plugins\` 放第三方插件（股票交易助手等不随包提供），`resourcepacks\` 放资源包。
 5. 假人进服后，点「🕹️ 3D 视图」即可用第一人称看它周围的世界并直接操控（详见第七章）。
 6. 关闭窗口默认缩到系统托盘，右键托盘图标可真正退出。
 
@@ -98,7 +98,18 @@ npm run electron        # 或 npm run dist:win 打包 Windows 安装包
 | `xpfarm` | 刷经验 / XP Farm | 面向指定生物选项自动攻击刷经验。 |
 | `autoname` | 自动命名 / Auto Name | 按 Excel/TXT 列表，自动开铁砧、放入物品、改名、取下/丢出。 |
 | `lodestone` | 磁石指南针 / Lodestone | 扫描附近磁石与告示牌，自动绑定未绑定指南针并丢出已绑定的。 |
-| `mcassistant` | AI 伙伴 · 红石/建筑/聊天助理 / AI Companion | **本次新增**。拟人化聊天陪聊、组件式蓝图建造、红石电路辅助；多接口 API 与可选 DeepSeek 网页版双通道，共用滚动摘要上下文记忆（详见第五章）。 |
+| `mcassistant` | AI 伙伴 · 红石/建筑/聊天助理 / AI Companion | 拟人化聊天陪聊、组件式蓝图建造、红石电路辅助；多接口 API 与可选 DeepSeek 网页版双通道，共用滚动摘要上下文记忆（详见第五章）。 |
+| `elytra` | 鞘翅寻路 / Elytra Pathfinder | **本次新增 v2.0.0**，对标 `j333hhh/elytra-pathfinder` Fabric 模组：种子地形预测、粗网格 A* 绕山寻路、前瞻转向、碰撞探测重规划、火箭节省/补货、紧急降落；原生假人驱动、不依赖 carpet。命令 `#elytra go/stop/reset/status/seed/predict`，兼容旧 `#fly`。详见下方说明。 |
+
+> **鞘翅寻路 `elytra` v2.0.0（对标 elytra-pathfinder 模组）**：把客户端模组的完整飞行能力移植到原生 mineflayer 假人——
+> 粗网格 **A\* 绕山**（地形高度惩罚 + 未加载区惩罚，超 `maxAStarDistance` 自动降级线性规划）、**种子地形预测**
+> （未加载区块用带种子的确定性噪声推算视野外航线）、**前瞻转向**（瞄准前方第 N 个航点，高速切弯）、
+> **碰撞探测重规划**（沿航向探地形，受阻抬头并重算）、**火箭管理**（节省模式 / 间隔 / 上限 / 背包自动补货）、
+> **紧急降落**（耐久或火箭不足时搜索净空安全点）、原地起跳起飞、到达自动降落。状态机
+> `IDLE→TAKEOFF→CLIMB→CRUISE→LANDING/EMERGENCY_LANDING→DONE` 与模组一致；面板 6 分组（飞行 / 路径规划 /
+> 种子预测 / 火箭与转向 / 起飞降落与安全 / 命令帮助）。聊天命令：`#elytra go <x> <z> [y]`、`#elytra stop`、
+> `#elytra reset`、`#elytra status`、`#elytra seed <long>`、`#elytra predict on|off`，兼容 `#fly [y]` / `#flyto x z [y]` / `#flystop`。
+> **诚实边界**：JS 侧没有 MC 1.21 噪声生成器，种子预测为近似地形；已加载区块一律用真实高度图，不保证逐格与服务端一致。
 
 > **股票交易助手不随包分发 / Not bundled.** 该插件（`llstock.js` 或 `bubbo-stock.js`）针对 bubbo.top
 > 「金币股市」提供实时行情、AI 分析、定时买卖与半自动/全自动交易。需要时把 `.js` 文件放进安装目录的
@@ -393,7 +404,7 @@ node scripts/gen-vfs.js                                    # 打包态必须重�
 3. **统一更名**：项目名 `minecraft-fake-player-manager`，文件名简写 `mfpm.*`，版本 `3.0.0`；数据目录 `.mfpm`、端口发现文件 `mfpm.port`。
 4. **启动提速**：贴图索引（解 2 个内置资源包、索引近 8000 项）从同步启动改为 **listen 之后后台构建**，窗口更早出现（首屏个别图标晚到约 1 秒）。
 5. **取消启动提示**：移除命令行内的「资源包加载提示」与「插件加载提示」，启动更安静。
-6. **插件中英适配**：全部 **7 个**内置插件面板均具备完整中文 / English i18n。
+6. **插件中英适配**：全部 **8 个**内置插件面板均具备完整中文 / English i18n。
 7. **AI 能力由内置插件提供**：主程序仍不直接调用任何 AI 服务；新增的内置 `mcassistant` 自带
    双通道 AI（多接口 API + 可选 DeepSeek 网页版）、滚动摘要上下文记忆与建造 / 聊天护栏，
    配置全部在该插件面板内。股票交易助手仍是不随包分发的可选插件。
