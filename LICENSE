@@ -1,7 +1,7 @@
 MFPM 项目许可证（v1.0）
 MFPM Project License (v1.0)
 
-版权所有 (c) 2026 小布丁 (j333hhh)
+版权所有 (c) 2026 j333hhh
 项目官方仓库：https://github.com/j333hhh/minecraft-fake-player-manager
 联系邮箱：shxx0830@163.com
 
@@ -17,7 +17,7 @@ MFPM Project License (v1.0)
 1. 将本项目放入单人整合包、多人公益服务器或多人商业化服务器的整合包 / 工具包中分发；
 2. 对本项目进行二次发布，或上传至个人网盘供他人下载。
 上述分发与二次发布行为必须同时满足以下条件：
-- 在整合包说明页、发布页或网盘分享页的显著位置清晰署名原作者“小布丁 (j333hhh)”，并附上本项目官方 GitHub 仓库链接（https://github.com/j333hhh/minecraft-fake-player-manager）；
+- 在整合包说明页、发布页或网盘分享页的显著位置清晰署名原作者“j333hhh”，并附上本项目官方 GitHub 仓库链接（https://github.com/j333hhh/minecraft-fake-player-manager）；
 - 保留原文件内的本许可证文件与版权声明；
 - 不得对本项目本体进行单独收费、倒卖或设置付费下载门槛。
 
@@ -31,7 +31,7 @@ MFPM Project License (v1.0)
 
 四、许可之外的授权
 任何超出本许可证允许范围的使用或分发需求——例如：下载并修改本项目用于自有服务器定制兼容、功能改造或集成至自有项目且需要变更项目名、程序标识、图标、作者名单，或进行其他超出本许可证条款的商业/定制授权——均须事先联系原作者获取书面授权：
-- 作者：小布丁 (j333hhh)
+- 作者：j333hhh
 - 邮箱：shxx0830@163.com
 
 五、许可终止
@@ -50,7 +50,7 @@ English Translation (For Reference Only — The Chinese Version Prevails)
 
 MFPM Project License (v1.0)
 
-Copyright (c) 2026 j333hhh (小布丁)
+Copyright (c) 2026 j333hhh
 Official Repository: https://github.com/j333hhh/minecraft-fake-player-manager
 Contact: shxx0830@163.com
 
@@ -66,7 +66,7 @@ This license applies to the source code, compiled artifacts (installers, executa
    (a) Include the Project in singleplayer packs, non-profit multiplayer server packs, or commercial multiplayer server packs;
    (b) Republish the Project or upload it to personal cloud storage for others to download.
    All such distributions must:
-   - Clearly credit the original author "j333hhh (小布丁)" and include a link to the official GitHub repository (https://github.com/j333hhh/minecraft-fake-player-manager) on the pack, release, or download page;
+   - Clearly credit the original author "j333hhh" and include a link to the official GitHub repository (https://github.com/j333hhh/minecraft-fake-player-manager) on the pack, release, or download page;
    - Retain this license file and copyright notices intact;
    - Not sell, resell, charge standalone fees for, or place paywalls on the Project itself.
 
@@ -80,7 +80,7 @@ This license applies to the source code, compiled artifacts (installers, executa
 
 4. Additional Permissions
    Any use or distribution outside the scope of this license—including customizing the Project for your own server or integrating it into another project in a way that alters the project name, program identifiers, icon, or author list, or any other custom/commercial arrangement—requires prior written permission from the original author:
-   - Author: j333hhh (小布丁)
+   - Author: j333hhh
    - Email: shxx0830@163.com
 
 5. Termination
