@@ -1,30 +1,106 @@
-MIT License
+MFPM 项目许可证（v1.0）
+MFPM Project License (v1.0)
 
-Copyright (c) 2026 mfpm contributors
+版权所有 (c) 2026 小布丁 (j333hhh)
+项目官方仓库：https://github.com/j333hhh/minecraft-fake-player-manager
+联系邮箱：shxx0830@163.com
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本许可证适用于 MFPM / minecraft-fake-player-manager 项目（以下简称“本项目”）的源代码、编译产物（安装包、可执行文件、JAR 文件等）、资源文件及文档。除非本许可证明确授予，否则原作者保留一切权利。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+一、个人使用
+1. 任何个人或开发者均可下载本项目的源代码或编译产物用于纯个人使用。
+2. 在不进行任何形式分发的前提下，允许对本项目的任何内容进行自由修改、编译与学习研究。
+3. “个人使用”仅限于下载者本人使用。将修改后的源代码或编译产物（安装包、可执行文件、JAR 文件等）以任何方式发送给他人（包括但不限于发送给朋友、群组共享、私下传输或提供给服务器玩家下载）均不属于个人使用，而属于“分发”，必须遵守本许可证的相关限制。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+二、未修改版本的分发与二次发布
+在对本项目（包括但不限于代码、元数据、署名与许可证文件）不做任何修改的前提下，允许：
+1. 将本项目放入单人整合包、多人公益服务器或多人商业化服务器的整合包 / 工具包中分发；
+2. 对本项目进行二次发布，或上传至个人网盘供他人下载。
+上述分发与二次发布行为必须同时满足以下条件：
+- 在整合包说明页、发布页或网盘分享页的显著位置清晰署名原作者“小布丁 (j333hhh)”，并附上本项目官方 GitHub 仓库链接（https://github.com/j333hhh/minecraft-fake-player-manager）；
+- 保留原文件内的本许可证文件与版权声明；
+- 不得对本项目本体进行单独收费、倒卖或设置付费下载门槛。
 
----
+三、修改版本的分发限制
+修改本项目后进行分发（包括开源分发或闭源分发），必须同时遵守以下全部条件：
+1. 不得更改项目名与程序标识：不得更改本项目名称（MFPM / minecraft-fake-player-manager）及其程序标识（应用 ID `com.mfpm.desktop`、可执行文件名 `mfpm*`、安装包名 `mfpm-setup*`），亦不得将本项目的全部或部分源代码提取、更换名称后并入其他项目进行分发；
+2. 不得更改作者名：不得声称本项目或修改后的版本归你所有，不得删除或篡改原作者名单（包括但不限于在 package.json、README、安装包信息或发布页面中移除原作者；将原作者移出作者列表而仅列入“致谢/感谢名单”亦视为篡改作者名单，严格禁止）；
+3. 不得更改插件与模组的既有署名：不得移除或替换本项目自带插件、模组中的原作者署名与版本信息，不得冒充原作者或官方名义发布；
+4. 不得更改图标：不得删除或替换本项目的程序图标，允许保留并使用本项目原有图标与横幅素材，但不得冒充原作者或官方名义进行发布；
+5. 标识与署名要求：必须在发布页或说明中明确标注为“非官方修改版”，署名原作者并附上官方 GitHub 仓库链接，保留本许可证文件，且不得对本项目本体进行单独收费、倒卖或设置付费下载门槛。
 
-第三方声明 / Third-party notices:
+四、许可之外的授权
+任何超出本许可证允许范围的使用或分发需求——例如：下载并修改本项目用于自有服务器定制兼容、功能改造或集成至自有项目且需要变更项目名、程序标识、图标、作者名单，或进行其他超出本许可证条款的商业/定制授权——均须事先联系原作者获取书面授权：
+- 作者：小布丁 (j333hhh)
+- 邮箱：shxx0830@163.com
 
-- public/opusmc/ 下的渲染代码来自 X1aoZhe/OpusMC（源码 MIT）。
+五、许可终止
+若你违反本许可证的任何条款，你在本许可证下获得的全部权利将自动立即终止，你必须立即停止对本项目的相关使用与分发行为。
+
+六、免责声明
+本项目按“现状”（AS IS）提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。在任何情况下，原作者均不对因使用或无法使用本项目而产生的任何直接或间接损害承担责任。
+
+七、语言与适用范围
+1. 本许可证以中文版本为准，下方英文译本仅供参考；如中英文文本存在任何歧义或冲突，均以中文版本为准。
+2. 本许可证适用于本项目采用本许可证后的当前及后续版本。
+
+========================================================================
+English Translation (For Reference Only — The Chinese Version Prevails)
+========================================================================
+
+MFPM Project License (v1.0)
+
+Copyright (c) 2026 j333hhh (小布丁)
+Official Repository: https://github.com/j333hhh/minecraft-fake-player-manager
+Contact: shxx0830@163.com
+
+This license applies to the source code, compiled artifacts (installers, executables, JAR files, etc.), assets, and documentation of the MFPM / minecraft-fake-player-manager project (the "Project"). All rights not expressly granted herein are reserved by the original author.
+
+1. Personal Use
+   (a) Any individual or developer may download the source code or compiled artifacts of the Project strictly for personal use.
+   (b) Provided that no distribution of any kind takes place, you may freely modify, compile, and study any part of the Project.
+   (c) "Personal use" is strictly limited to the person who downloaded the Project. Sharing modified source code or compiled artifacts (installers, executables, JAR files, etc.) with any other person (including sending them to friends, sharing in chat groups, private transfers, or providing them to server players) does NOT constitute personal use; it constitutes distribution and must comply with the restrictions below.
+
+2. Unmodified Distribution & Republication
+   Without making any modifications to the Project (including code, metadata, attribution, and license files), you may:
+   (a) Include the Project in singleplayer packs, non-profit multiplayer server packs, or commercial multiplayer server packs;
+   (b) Republish the Project or upload it to personal cloud storage for others to download.
+   All such distributions must:
+   - Clearly credit the original author "j333hhh (小布丁)" and include a link to the official GitHub repository (https://github.com/j333hhh/minecraft-fake-player-manager) on the pack, release, or download page;
+   - Retain this license file and copyright notices intact;
+   - Not sell, resell, charge standalone fees for, or place paywalls on the Project itself.
+
+3. Modified Distribution
+   Distributing a modified version of the Project (whether open-source or closed-source) is permitted ONLY if ALL of the following conditions are strictly met:
+   (a) No Project Renaming: You must not change the project name (MFPM / minecraft-fake-player-manager) or its program identifiers (app ID `com.mfpm.desktop`, executable name `mfpm*`, installer name `mfpm-setup*`), nor extract all or part of the source code, rename it, and merge it into another project for distribution.
+   (b) No Author Modification: You must not claim ownership of the Project or modified versions, and must not remove or alter the original author listing (including in package.json, README, installer metadata, or release pages; moving the original author from the authors list into a "credits/thanks" list is also considered altering the authors list and is strictly prohibited).
+   (c) No Removal of Existing Plugin/Mod Attributions: You must not remove or replace the original author attributions and version information in the bundled plugins and mods, nor impersonate the original author or publish as an official release.
+   (d) No Icon Replacement: You must not remove or replace the application icon; retaining and using the original icon and banner assets is permitted, provided you do not impersonate the original author or publish as an official release.
+   (e) Attribution & Non-Resale: You must clearly label the distribution as an unofficial modified version, credit the original author with a link to the official GitHub repository, retain this license file, and not sell, resell, charge standalone fees for, or paywall the Project itself.
+
+4. Additional Permissions
+   Any use or distribution outside the scope of this license—including customizing the Project for your own server or integrating it into another project in a way that alters the project name, program identifiers, icon, or author list, or any other custom/commercial arrangement—requires prior written permission from the original author:
+   - Author: j333hhh (小布丁)
+   - Email: shxx0830@163.com
+
+5. Termination
+   If you breach any term of this license, all rights granted to you under this license terminate automatically and immediately, and you must cease all related use and distribution of the Project.
+
+6. Disclaimer of Warranty
+   THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF OR INABILITY TO USE THE PROJECT.
+
+7. Governing Language & Scope
+   (a) In the event of any discrepancy or conflict between the Chinese version and this English translation, the Chinese version shall prevail.
+   (b) This license applies to the current and subsequent versions of the Project following its adoption.
+
+========================================================================
+第三方组件声明 / Third-party notices
+========================================================================
+
+本项目的部分组件来自第三方，各自保留其原始许可，不因本许可证而改变：
+
+- public/opusmc/ 下的 3D 渲染代码来自 X1aoZhe/OpusMC（源码 MIT）。
 - public/opusmc/js/assets.js 的贴图由 Minecraft 资源包重建，版权归 Mojang
-  Studios / Microsoft 及各资源包作者所有，不适用 MIT。
-- Minecraft 是 Mojang Studios / Microsoft 的商标。
+  Studios / Microsoft 及各资源包作者所有，不适用本许可证。
+- Minecraft 是 Mojang Studios / Microsoft 的商标；本项目与 Mojang / Microsoft 无关。
+- 其余第三方依赖（Mineflayer、minecraft-protocol、Express、Electron 等）遵循各自仓库的许可。
